@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fred's Story – 12 Days of Story</title>
+<title>Payday Rush – 12 Days of Story</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -61,23 +61,40 @@ main{max-width:960px;margin:0 auto;padding:16px}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-.intro{border-left-color:var(--blue)}
+.intro{border-left-color:var(--green)}
 
-.tl{list-style:none;padding:0;margin:0;counter-reset:n}
-.tl li{display:flex;align-items:center;gap:10px;border:2px solid var(--filler);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff;transition:transform .15s}
-.tl li .pos{flex:0 0 32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-family:var(--head);font-weight:700;display:flex;align-items:center;justify-content:center}
-.tl li .txt{flex:1}
-.tl li .yr{font-family:var(--head);font-weight:700;color:var(--blue);margin-right:6px}
-.tl li .mv{display:flex;flex-direction:column;gap:4px}
-.tl li .mv button{width:40px;height:30px;border:2px solid var(--filler);border-radius:6px;background:#fafafa;font-size:14px}
-.tl li .mv button:hover:not(:disabled){border-color:var(--blue)}
-.tl li .mv button:disabled{opacity:.35}
-.tl li.right{border-color:var(--green);background:#f3f9ec}.tl li.wrong{border-color:#f3b8b2;background:#fdf3f2}
-.tl li.right .pos{background:var(--green)}.tl li.wrong .pos{background:var(--red)}
-.fredbanner{display:flex;gap:14px;align-items:center;background:#eef6fb;border-radius:10px;padding:12px 14px;margin-bottom:14px}
-.fredbanner .ico{font-size:30px;flex:none;white-space:nowrap}
-.qtext{font-size:18px;font-family:var(--head);font-weight:600;margin:0 0 12px}
-.fact{background:#eef6fb;border-left:4px solid var(--blue);border-radius:6px;padding:10px 12px;margin-top:10px;font-size:15px}
+.pr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pr-clock{font-family:'Montserrat',Arial,sans-serif;font-weight:700;font-size:26px;color:var(--blue);display:flex;align-items:center;gap:8px}
+.pr-clock.low{color:var(--red)}
+.pr-bar{flex:1;min-width:180px;height:14px;background:var(--filler);border-radius:7px;overflow:hidden}
+.pr-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--green));width:0;transition:width .3s}
+.pr-count{font-family:'Montserrat',Arial,sans-serif;font-weight:600;color:var(--grey)}
+.slip{max-width:520px;margin:0 auto;background:#fff;border:2px solid #c9ced3;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.08);overflow:hidden;transition:transform .25s,opacity .25s}
+.slip.out-ok{transform:translateX(60px) rotate(4deg);opacity:0}.slip.out-q{transform:translateX(-60px) rotate(-4deg);opacity:0}
+.slip .hd{background:var(--blue);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-family:'Montserrat',Arial,sans-serif;font-weight:600}
+.slip .hd small{font-weight:400;opacity:.85}
+.slip .bd{padding:14px 16px}
+.slip .nm{font-family:'Montserrat',Arial,sans-serif;font-weight:700;font-size:20px;margin:0}
+.slip .dp{color:var(--grey);font-size:14px;margin:2px 0 12px}
+.slip table{width:100%;border-collapse:collapse;font-size:17px}
+.slip td{padding:7px 0;border-bottom:1px dashed var(--filler)}
+.slip td:last-child{text-align:right;font-family:'Courier New',monospace;font-weight:bold}
+.slip tr.tot td{border-bottom:0;font-size:20px;color:var(--blue)}
+.slip .bank{margin-top:10px;font-size:14px;color:var(--grey);font-family:'Courier New',monospace}
+.slip .holly{position:absolute}
+.pr-btns{display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.pr-btns .btn{min-width:180px;font-size:17px;padding:14px 18px}
+@media (max-width:520px){.pr-btns{flex-wrap:nowrap}.pr-btns .btn{min-width:0;flex:1;font-size:15px;padding:14px 8px}.slip .hd small{display:none}.slip .bd{padding:10px 14px}.slip td{padding:5px 0}}
+.btn.approve{background:#3d8b2a}.btn.approve:hover{background:#2f6d20}
+.btn.query{background:var(--amber);color:var(--ink)}
+.pr-start{text-align:center;padding:10px 0}
+.pr-start .big{font-size:48px}
+.rules{background:#eef6fb;border-radius:10px;padding:12px 16px;margin:12px auto 0;max-width:520px;font-size:15px}
+.rules ul{margin:6px 0 0;padding-left:20px}
+.review{list-style:none;padding:0;margin:0}
+.review li{padding:8px 0;border-bottom:1px solid var(--filler);font-size:15px}
+.review li b{font-family:'Montserrat',Arial,sans-serif}
+.review .y{color:#3d6e12}.review .n{color:var(--red)}
 
 .savebox{max-width:440px;margin:14px auto 4px;text-align:left;background:#f4f8fb;border:2px solid #d6e6f3;border-radius:10px;padding:14px 16px}
 .savebox label{display:block;font-family:'Montserrat',Arial,sans-serif;font-weight:600;font-size:14px;margin-bottom:6px}
@@ -93,6 +110,33 @@ main{max-width:960px;margin:0 auto;padding:16px}
 .music{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);border-radius:20px;padding:4px 12px;font-family:Arial,Helvetica,sans-serif;font-size:13px;cursor:pointer;white-space:nowrap}
 .music[aria-pressed="true"]{background:#fff;color:#0061ad;border-color:#fff;font-weight:bold}
 .music:focus-visible{outline:3px solid #f49700;outline-offset:2px}
+
+.dn-pill{display:inline-flex;align-items:center;gap:6px;background:#e8a00e;color:#1f2326;border-radius:20px;padding:5px 12px;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:13px;text-decoration:none;white-space:nowrap}
+.dn-pill:hover{background:#ffb627}
+.dn-pill:focus-visible,.dn-btn:focus-visible{outline:3px solid #f49700;outline-offset:3px}
+.dn-card{background:#fff;border-radius:10px;padding:18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.dn-card p{margin:0;max-width:520px}
+.dn-card b{font-family:'Montserrat',Arial,sans-serif;color:#0061ad;font-size:17px;display:block;margin-bottom:2px}
+.dn-win{margin:16px 0 4px;text-align:center}
+.vid-pill{display:inline-flex;align-items:center;gap:6px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);border-radius:20px;padding:4px 12px;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:13px;text-decoration:none;white-space:nowrap}
+.vid-pill:hover{background:rgba(255,255,255,.15)}
+@media (max-width:560px){.vid-pill{display:none}}
+.vid-link{display:inline-flex;align-items:center;gap:8px;color:#0061ad;font-weight:bold;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.vid-link .pl{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#0061ad;color:#fff;font-size:11px;text-decoration:none}
+.vid-link:focus-visible,.vid-pill:focus-visible{outline:3px solid #f49700;outline-offset:3px}
+.dn-card .acts{display:flex;flex-direction:column;align-items:center;gap:12px}
+.dn-win p{margin:0 0 10px;font-size:15px;color:#60666d}
+.dn-btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:'Montserrat',Arial,sans-serif;font-weight:700;font-size:16px;transition:transform .15s}
+.dn-btn:hover{transform:translateY(-2px) rotate(-1deg)}
+/* style 1: Christmas stocking */
+.dn-stocking{background:#b3261e;color:#fff;padding:16px 22px 14px 18px;margin-top:10px;border-radius:4px 4px 26px 12px;position:relative;box-shadow:0 4px 0 #7d1a14}
+.dn-stocking::before{content:"";position:absolute;left:-4px;right:-4px;top:-14px;height:14px;border-radius:8px;background:radial-gradient(circle at 7px 7px,#fff 5px,transparent 6px) 0 0/14px 14px,#fff;border:2px solid #c9ced3;box-shadow:0 2px 0 #9aa0a6}
+/* style 2: gift tag */
+.dn-tag{background:#fff9db;color:#2f7d3a;border:2px dashed #2f7d3a;padding:12px 22px 12px 34px;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%);position:relative}
+.dn-tag::before{content:"";position:absolute;left:14px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#fff;border:2px solid #2f7d3a}
+/* style 3: bauble */
+.dn-bauble{background:radial-gradient(circle at 30% 25%,#7fe3e7 0,#01a4ab 35%,#00727a 100%);color:#fff;padding:14px 26px;border-radius:40px;position:relative;box-shadow:0 6px 14px rgba(1,164,171,.35)}
+.dn-bauble::before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:10px;margin-left:-9px;background:#e8a00e;border-radius:3px 3px 0 0}
 </style>
 </head>
 <body>
@@ -105,6 +149,8 @@ main{max-width:960px;margin:0 auto;padding:16px}
     </div>
   </div>
   <div class="stats" aria-live="off">
+    <a class="dn-pill js-donate" href="#" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span>Donate</a>
+    <a class="vid-pill js-video" href="https://vimeo.com/1251224531" target="_blank" rel="noopener"><span aria-hidden="true">▶</span>Video</a>
     <button class="music" id="musicBtn" type="button" aria-pressed="false">♪ Music off</button>
     <span>Time <b id="timer">0:00</b></span>
     <a class="home" href="index.html">All doors</a>
@@ -112,8 +158,8 @@ main{max-width:960px;margin:0 auto;padding:16px}
 </header>
 <main>
   <section class="intro">
-    <h1>Fred's Story: From Bedroom Office to Today</h1>
-    <p>In 1987, Fred Story started a business from his bedroom with 3 colleagues. Can you piece together how Story grew from there? Two rounds: put the milestones in order, then three bonus questions.</p>
+    <h1>Payday Rush: Help Payroll Get Everyone Paid</h1>
+    <p>It's the last pay run before Christmas and the clock is ticking. Help the Payroll team check each payslip: approve the right ones and query anything that looks wrong, so everyone gets paid in time for Christmas.</p>
   </section>
   <section class="win" id="win" aria-live="polite">
     <h2 id="winTitle"></h2>
@@ -121,89 +167,157 @@ main{max-width:960px;margin:0 auto;padding:16px}
     <div class="chip" id="winChip" hidden></div>
     <div id="winSave"></div>
     <p class="small">Come back tomorrow at 8am for the next door.</p>
+    <div class="dn-win"><p>Feeling generous after that?</p><a class="dn-btn dn-stocking js-donate" href="#" target="_blank" rel="noopener"><span aria-hidden="true">🧦</span>Pop something in the stocking</a><p style="margin-top:14px"><a class="vid-link js-video" href="https://vimeo.com/1251224531" target="_blank" rel="noopener"><span class="pl" aria-hidden="true">▶</span>Watch our 48-second video about Hospice at Home</a></p></div>
     <p class="strap">Do it right!</p>
   </section>
 
-  <section class="card" id="round1">
-    <div class="fredbanner"><div class="ico" aria-hidden="true">🏠➡️🏢</div>
-      <div><b>Round 1: The timeline.</b> Put Story's milestones in order, oldest at the top. Use the arrows to move each one, then lock in your answer. One point for each milestone in the right place.</div></div>
-    <ol class="tl" id="tl"></ol>
-    <div class="feedback" id="fb1" aria-live="polite"></div>
-    <p><button class="btn" id="lock">Lock in my timeline</button> <button class="btn" id="toR2" hidden>On to the bonus round</button></p>
+  <section class="card" id="game">
+    <div id="startPanel" class="pr-start">
+      <div class="big" aria-hidden="true">💷🎄⏰</div>
+      <h2 style="font-size:22px">The Christmas pay run closes soon!</h2>
+      <p>Payroll need your help to check 12 payslips before the deadline. You have <b>90 seconds</b>.</p>
+      <div class="rules"><b>Approve</b> a payslip if everything is right. <b>Query</b> it if:
+        <ul><li>the total isn't hours × hourly rate</li><li>the bank details are missing</li><li>the hours look impossible</li></ul></div>
+      <p style="margin-top:16px"><button class="btn" type="button" id="startBtn">Start the pay run</button></p>
+    </div>
+    <div id="play" hidden>
+      <div class="pr-top">
+        <div class="pr-clock" id="clock" aria-live="off">⏰ <span id="secs">90</span>s</div>
+        <div class="pr-bar" aria-hidden="true"><span id="bar"></span></div>
+        <div class="pr-count" id="count">Payslip 1 of 12</div>
+      </div>
+      <div id="slipWrap"></div>
+      <div class="pr-btns">
+        <button class="btn approve" type="button" id="approveBtn">✓ Approve <small>(A)</small></button>
+        <button class="btn query" type="button" id="queryBtn">? Query <small>(Q)</small></button>
+      </div>
+      <div class="feedback" id="fb" style="text-align:center" aria-live="polite"></div>
+    </div>
   </section>
-  <section class="card" id="round2" hidden>
-    <h2 id="qnum">Bonus round</h2>
-    <p class="qtext" id="qtext"></p>
-    <div class="opts" id="opts"></div>
-    <div class="feedback" id="fb2" aria-live="polite"></div>
-    <div id="fact"></div>
-    <p><button class="btn" id="next" hidden>Next question</button></p>
+  <section class="card" id="reviewCard" hidden>
+    <h2>Pay run review</h2>
+    <ul class="review" id="review"></ul>
   </section>
 
+  <section class="dn-card" aria-label="Donate"><p><b>Every little helps</b>Whether it is £1 or more, your donation goes straight to Hospice at Home Carlisle and North Lakeland.</p><div class="acts"><a class="dn-btn dn-bauble js-donate" href="#" target="_blank" rel="noopener"><span aria-hidden="true">🎄</span>Give a little Christmas cheer</a><a class="vid-link js-video" href="https://vimeo.com/1251224531" target="_blank" rel="noopener"><span class="pl" aria-hidden="true">▶</span>Watch our 48-second video about Hospice at Home</a></div></section>
 </main>
 <script>
 /* ======= EDIT THESE ======= */
-// Milestones in the CORRECT order. Players see them shuffled.
-const MILESTONES = [
+// Leaderboard points: 1 per payslip handled correctly (12), plus 1 bonus point for every 10 seconds left (up to 6). Max 18.
+const TIME_LIMIT = 90; // seconds
+const SLIPS = [
  {
-  "year": "1987",
-  "text": "Fred Story founds the business with 3 colleagues, working from his bedroom office."
+  "name": "Holly Berry",
+  "dept": "People",
+  "hours": 35,
+  "rate": 12,
+  "total": 420,
+  "bank": true,
+  "ok": true
  },
  {
-  "year": "1988",
-  "text": "Story has grown to 12 people."
+  "name": "Jack Frost",
+  "dept": "IT",
+  "hours": 40,
+  "rate": 11,
+  "total": 404,
+  "bank": true,
+  "ok": false,
+  "why": "40 × £11 is £440, not £404. The digits have been swapped."
  },
  {
-  "year": "1995",
-  "text": "Story begins plant hire on the railway."
+  "name": "Noel Winters",
+  "dept": "Training",
+  "hours": 30,
+  "rate": 14,
+  "total": 420,
+  "bank": true,
+  "ok": true
  },
  {
-  "year": "1999",
-  "text": "Story reaches 100 employees, just 12 years after it was founded."
+  "name": "Ivy Green",
+  "dept": "L&D",
+  "hours": 37,
+  "rate": 10,
+  "total": 370,
+  "bank": false,
+  "ok": false,
+  "why": "The sums are right, but there are no bank details, so Ivy can't be paid."
  },
  {
-  "year": "2002",
-  "text": "Track re-lays become part of Story's work."
+  "name": "Rudy Reed",
+  "dept": "Payroll",
+  "hours": 32,
+  "rate": 15,
+  "total": 480,
+  "bank": true,
+  "ok": true
  },
  {
-  "year": "Today",
-  "text": "Story Plant runs more than 100 specialist machines."
- }
-];
-// Bonus questions: answer = index of the right option (from 0).
-const BONUS = [
- {
-  "q": "After moving the business out of his bedroom office, where did Fred Story set up one of Story's earliest offices?",
-  "options": [
-   "A portakabin in his garden",
-   "A room above a pub",
-   "An old railway carriage",
-   "A garage on an industrial estate"
-  ],
-  "answer": 0,
-  "fact": "One of Story's earliest offices was a portakabin in Fred Story's garden."
+  "name": "Carol Singer",
+  "dept": "People",
+  "hours": 38,
+  "rate": 12,
+  "total": 465,
+  "bank": true,
+  "ok": false,
+  "why": "38 × £12 is £456, not £465."
  },
  {
-  "q": "What was the value of one of Story's very early BP contracts in Barrow?",
-  "options": [
-   "£513.12",
-   "£1,513.12",
-   "£5,131.20",
-   "£51,312.00"
-  ],
-  "answer": 0,
-  "fact": "One of Story's very first BP contracts in Barrow was worth £513.12. Everything starts somewhere."
+  "name": "Gabe Angel",
+  "dept": "IT",
+  "hours": 36,
+  "rate": 13,
+  "total": 468,
+  "bank": true,
+  "ok": true
  },
  {
-  "q": "How many colleagues did Story start with in 1987?",
-  "options": [
-   "3",
-   "1",
-   "8",
-   "20"
-  ],
-  "answer": 0,
-  "fact": "Story started with just 3 colleagues."
+  "name": "Robin Redd",
+  "dept": "Training",
+  "hours": 97,
+  "rate": 11,
+  "total": 1067,
+  "bank": true,
+  "ok": false,
+  "why": "97 hours in a week? That's a typo. Check the timesheet before paying."
+ },
+ {
+  "name": "Eve Starr",
+  "dept": "L&D",
+  "hours": 40,
+  "rate": 15,
+  "total": 600,
+  "bank": true,
+  "ok": true
+ },
+ {
+  "name": "Nick Claus",
+  "dept": "Payroll",
+  "hours": 34,
+  "rate": 10,
+  "total": 340,
+  "bank": true,
+  "ok": true
+ },
+ {
+  "name": "Pip Elfin",
+  "dept": "IT",
+  "hours": 33,
+  "rate": 12,
+  "total": 369,
+  "bank": true,
+  "ok": false,
+  "why": "33 × £12 is £396, not £369."
+ },
+ {
+  "name": "Dasher Dean",
+  "dept": "People",
+  "hours": 30,
+  "rate": 13,
+  "total": 390,
+  "bank": true,
+  "ok": true
  }
 ];
 /* ========================== */
@@ -270,44 +384,37 @@ const G = {
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 
-function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646;}}
-const r=rng(1987); let order=MILESTONES.map((m,k)=>k).sort(()=>r()-.5);
-if(order.every((v,k)=>v===k)) order.reverse();
-let locked=false, s1=0, s2=0, qi=0;
-const tl=document.getElementById('tl'), live=document.getElementById('fb1');
-function render(focusIdx,dir){tl.innerHTML=order.map((k,i)=>{const m=MILESTONES[k];
-  return `<li id="m${i}" ${locked?`class="${k===i?'right':'wrong'}"`:''}><span class="pos" aria-hidden="true">${i+1}</span>
-    <span class="txt">${locked?`<span class="yr">${esc(m.year)}</span>`:''}${esc(m.text)}</span>
-    ${locked?'':`<span class="mv"><button data-i="${i}" data-d="-1" ${i===0?'disabled':''} aria-label="Move up: ${esc(m.text)}">▲</button><button data-i="${i}" data-d="1" ${i===order.length-1?'disabled':''} aria-label="Move down: ${esc(m.text)}">▼</button></span>`}</li>`;}).join('');
-  if(focusIdx!=null){const b=tl.querySelector(`button[data-i="${focusIdx}"][data-d="${dir}"]`)||tl.querySelector(`button[data-i="${focusIdx}"]`);if(b)b.focus();}}
-tl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||locked)return;G.start();
-  const i=+b.dataset.i,d=+b.dataset.d,j=i+d;if(j<0||j>=order.length)return;[order[i],order[j]]=[order[j],order[i]];
-  render(j,d);live.className='feedback';live.textContent=`Moved to position ${j+1}.`;});
-document.getElementById('lock').onclick=()=>{G.start();locked=true;s1=order.filter((k,i)=>k===i).length;
-  order=order; render(); // show results in the player's order
-  setTimeout(()=>{order=MILESTONES.map((_,k)=>k);},0);
-  live.className='feedback '+(s1===MILESTONES.length?'good':'bad');
-  live.innerHTML=`${s1} of ${MILESTONES.length} in the right place. `+(s1===MILESTONES.length?'Perfect timeline!':'The correct order is shown below.');
-  const ans=document.createElement('ol');ans.className='tl';ans.style.marginTop='12px';
-  ans.innerHTML=MILESTONES.map((m,i)=>`<li class="right"><span class="pos">${i+1}</span><span class="txt"><span class="yr">${esc(m.year)}</span>${esc(m.text)}</span></li>`).join('');
-  if(s1<MILESTONES.length){const h=document.createElement('h2');h.textContent='The real story';h.style.marginTop='14px';live.after(h);h.after(ans);}
-  document.getElementById('lock').hidden=true;const n=document.getElementById('toR2');n.hidden=false;n.focus();};
-document.getElementById('toR2').onclick=()=>{document.getElementById('toR2').hidden=true;document.getElementById('round2').hidden=false;loadQ();
-  document.getElementById('round2').scrollIntoView({behavior:'smooth'});};
-const opts=document.getElementById('opts');
-function loadQ(){const q=BONUS[qi];document.getElementById('qnum').textContent=`Bonus round: question ${qi+1} of ${BONUS.length}`;
-  document.getElementById('qtext').textContent=q.q;const rr=rng(300+qi*7);
-  opts.innerHTML=q.options.map((o,k)=>({o,k})).sort(()=>rr()-.5).map(x=>`<button class="opt" data-k="${x.k}">${esc(x.o)}</button>`).join('');
-  document.getElementById('fb2').textContent='';document.getElementById('fact').innerHTML='';document.getElementById('next').hidden=true;}
-opts.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const q=BONUS[qi],ok=+b.dataset.k===q.answer;if(ok)s2++;
-  opts.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.k===q.answer)o.classList.add('right');});if(!ok)b.classList.add('wrong');
-  const fb=document.getElementById('fb2');fb.className='feedback '+(ok?'good':'bad');fb.textContent=ok?'Correct!':`Not quite. It's ${q.options[q.answer]}.`;
-  document.getElementById('fact').innerHTML=`<div class="fact">${esc(q.fact)}</div>`;
-  const nx=document.getElementById('next');nx.hidden=false;nx.textContent=qi<BONUS.length-1?'Next question':'See my score';nx.focus();});
-document.getElementById('next').onclick=()=>{qi++;if(qi<BONUS.length){loadQ();return;}
-  document.getElementById('round2').hidden=true;const tot=s1+s2,max=MILESTONES.length+BONUS.length;
-  G.finish({title:"Fred would be proud!",html:`<p>Timeline: <b>${s1} of ${MILESTONES.length}</b> · Bonus round: <b>${s2} of ${BONUS.length}</b></p><p>From a bedroom office and 3 colleagues to the business we work for today. Your total:</p>`,chip:`${tot} / ${max}`});};
-render();
+const N=SLIPS.length;let i=0,correct=0,left=TIME_LIMIT,tick=null,busy=false,log=[];
+const fmt=n=>'£'+n.toLocaleString('en-GB');
+function card(s){return `<div class="slip" id="slip"><div class="hd"><span>PAYSLIP · December</span><small>Story Group Services</small></div>
+  <div class="bd"><p class="nm">${esc(s.name)}</p><p class="dp">${esc(s.dept)}</p>
+  <table><tr><td>Hours worked</td><td>${s.hours}</td></tr><tr><td>Hourly rate</td><td>${fmt(s.rate)}</td></tr><tr class="tot"><td>Total pay</td><td>${fmt(s.total)}</td></tr></table>
+  <div class="bank">${s.bank?'Sort code 12-34-56 · Acc ****'+String(1000+((s.hours*37+s.rate*11)%9000)).slice(-4):'Sort code: ––-––-–– · Acc: ––––'}</div></div></div>`;}
+function show(){document.getElementById('slipWrap').innerHTML=card(SLIPS[i]);document.getElementById('count').textContent=`Payslip ${i+1} of ${N}`;
+  document.getElementById('bar').style.width=(i/N*100)+'%';busy=false;}
+function decide(approve){if(busy||G.done)return;busy=true;const s=SLIPS[i],right=approve===s.ok;if(right)correct++;
+  log.push({s,approve,right});
+  const fb=document.getElementById('fb');fb.className='feedback '+(right?'good':'bad');
+  fb.textContent=right?(s.ok?`✓ ${s.name} has been paid!`:`✓ Good catch! ${s.why}`):(s.ok?`✗ That one was fine. ${s.name}'s pay is now late!`:`✗ Missed it! ${s.why}`);
+  const el=document.getElementById('slip');el.classList.add(approve?'out-ok':'out-q');
+  setTimeout(()=>{i++;if(i>=N)finish(true);else show();},right?450:1100);}
+function finish(done){clearInterval(tick);document.getElementById('play').hidden=true;
+  const bonus=done?Math.min(6,Math.floor(left/10)):0,pts=correct+bonus;
+  for(let k=log.length;k<N;k++)log.push({s:SLIPS[k],approve:null,right:false});
+  document.getElementById('review').innerHTML=log.map(l=>`<li><b>${esc(l.s.name)}</b> · ${fmt(l.s.total)} · should be <b>${l.s.ok?'approved':'queried'}</b>
+    <span class="${l.right?'y':'n'}">${l.approve===null?'✗ Not checked in time':l.right?'✓ You got it':'✗ You '+(l.approve?'approved':'queried')+' it'}</span>${l.s.why?`<br><span class="small">${esc(l.s.why)}</span>`:''}</li>`).join('');
+  document.getElementById('reviewCard').hidden=false;
+  G.finish({title:done?(correct===N?'Everyone has been paid. Merry Christmas!':'The pay run is done!'):'The pay run deadline has passed!',
+    html:`<p>You handled <b>${correct} of ${N}</b> payslips correctly${done?` with <b>${left}</b> seconds to spare (+${bonus} bonus)`:''}.</p><p>Leaderboard points:</p>`,chip:`${pts} / 18`});}
+function start(){document.getElementById('startPanel').hidden=true;document.getElementById('play').hidden=false;G.start();show();
+  document.getElementById('approveBtn').focus();
+  tick=setInterval(()=>{left--;const c=document.getElementById('secs');c.textContent=left;document.getElementById('clock').classList.toggle('low',left<=15);
+    if(left===30||left===10)document.getElementById('fb').textContent=`${left} seconds left!`;if(left<=0)finish(false);},1000);}
+document.getElementById('startBtn').onclick=start;
+document.getElementById('approveBtn').onclick=()=>decide(true);
+document.getElementById('queryBtn').onclick=()=>decide(false);
+addEventListener('keydown',e=>{if(document.getElementById('play').hidden||e.target.tagName==='INPUT')return;
+  if(e.code==='KeyA'){e.preventDefault();decide(true);}if(e.code==='KeyQ'){e.preventDefault();decide(false);}});
 
 </script>
 <script>
@@ -345,5 +452,7 @@ const SONG = {"title": "The First Noel", "bpm": 150, "notes": "E4:.5 D4:.5 C4:1.
 })();
 
 </script>
+<script src="config.js"></script>
+<script>(function(){var u=(window.S12&&S12.donateUrl)||'https://www.justgiving.com/';document.querySelectorAll('.js-donate').forEach(function(a){a.href=u;});var v=window.S12&&S12.videoUrl;if(v)document.querySelectorAll('.js-video').forEach(function(a){a.href=v;});})();</script>
 </body>
 </html>

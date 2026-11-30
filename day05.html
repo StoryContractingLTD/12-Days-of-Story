@@ -85,6 +85,33 @@ main{max-width:960px;margin:0 auto;padding:16px}
 .music{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);border-radius:20px;padding:4px 12px;font-family:Arial,Helvetica,sans-serif;font-size:13px;cursor:pointer;white-space:nowrap}
 .music[aria-pressed="true"]{background:#fff;color:#0061ad;border-color:#fff;font-weight:bold}
 .music:focus-visible{outline:3px solid #f49700;outline-offset:2px}
+
+.dn-pill{display:inline-flex;align-items:center;gap:6px;background:#e8a00e;color:#1f2326;border-radius:20px;padding:5px 12px;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:13px;text-decoration:none;white-space:nowrap}
+.dn-pill:hover{background:#ffb627}
+.dn-pill:focus-visible,.dn-btn:focus-visible{outline:3px solid #f49700;outline-offset:3px}
+.dn-card{background:#fff;border-radius:10px;padding:18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.dn-card p{margin:0;max-width:520px}
+.dn-card b{font-family:'Montserrat',Arial,sans-serif;color:#0061ad;font-size:17px;display:block;margin-bottom:2px}
+.dn-win{margin:16px 0 4px;text-align:center}
+.vid-pill{display:inline-flex;align-items:center;gap:6px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);border-radius:20px;padding:4px 12px;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:13px;text-decoration:none;white-space:nowrap}
+.vid-pill:hover{background:rgba(255,255,255,.15)}
+@media (max-width:560px){.vid-pill{display:none}}
+.vid-link{display:inline-flex;align-items:center;gap:8px;color:#0061ad;font-weight:bold;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.vid-link .pl{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#0061ad;color:#fff;font-size:11px;text-decoration:none}
+.vid-link:focus-visible,.vid-pill:focus-visible{outline:3px solid #f49700;outline-offset:3px}
+.dn-card .acts{display:flex;flex-direction:column;align-items:center;gap:12px}
+.dn-win p{margin:0 0 10px;font-size:15px;color:#60666d}
+.dn-btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:'Montserrat',Arial,sans-serif;font-weight:700;font-size:16px;transition:transform .15s}
+.dn-btn:hover{transform:translateY(-2px) rotate(-1deg)}
+/* style 1: Christmas stocking */
+.dn-stocking{background:#b3261e;color:#fff;padding:16px 22px 14px 18px;margin-top:10px;border-radius:4px 4px 26px 12px;position:relative;box-shadow:0 4px 0 #7d1a14}
+.dn-stocking::before{content:"";position:absolute;left:-4px;right:-4px;top:-14px;height:14px;border-radius:8px;background:radial-gradient(circle at 7px 7px,#fff 5px,transparent 6px) 0 0/14px 14px,#fff;border:2px solid #c9ced3;box-shadow:0 2px 0 #9aa0a6}
+/* style 2: gift tag */
+.dn-tag{background:#fff9db;color:#2f7d3a;border:2px dashed #2f7d3a;padding:12px 22px 12px 34px;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%);position:relative}
+.dn-tag::before{content:"";position:absolute;left:14px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#fff;border:2px solid #2f7d3a}
+/* style 3: bauble */
+.dn-bauble{background:radial-gradient(circle at 30% 25%,#7fe3e7 0,#01a4ab 35%,#00727a 100%);color:#fff;padding:14px 26px;border-radius:40px;position:relative;box-shadow:0 6px 14px rgba(1,164,171,.35)}
+.dn-bauble::before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:10px;margin-left:-9px;background:#e8a00e;border-radius:3px 3px 0 0}
 </style>
 </head>
 <body>
@@ -97,6 +124,8 @@ main{max-width:960px;margin:0 auto;padding:16px}
     </div>
   </div>
   <div class="stats" aria-live="off">
+    <a class="dn-pill js-donate" href="#" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span>Donate</a>
+    <a class="vid-pill js-video" href="https://vimeo.com/1251224531" target="_blank" rel="noopener"><span aria-hidden="true">▶</span>Video</a>
     <button class="music" id="musicBtn" type="button" aria-pressed="false">♪ Music off</button>
     <span>Time <b id="timer">0:00</b></span>
     <a class="home" href="index.html">All doors</a>
@@ -113,6 +142,7 @@ main{max-width:960px;margin:0 auto;padding:16px}
     <div class="chip" id="winChip" hidden></div>
     <div id="winSave"></div>
     <p class="small">Come back tomorrow at 8am for the next door.</p>
+    <div class="dn-win"><p>Feeling generous after that?</p><a class="dn-btn dn-stocking js-donate" href="#" target="_blank" rel="noopener"><span aria-hidden="true">🧦</span>Pop something in the stocking</a><p style="margin-top:14px"><a class="vid-link js-video" href="https://vimeo.com/1251224531" target="_blank" rel="noopener"><span class="pl" aria-hidden="true">▶</span>Watch our 48-second video about Hospice at Home</a></p></div>
     <p class="strap">Do it right!</p>
   </section>
 
@@ -123,6 +153,7 @@ main{max-width:960px;margin:0 auto;padding:16px}
     <p><button class="btn" id="check">Check my answers</button></p>
   </section>
 
+  <section class="dn-card" aria-label="Donate"><p><b>Every little helps</b>Whether it is £1 or more, your donation goes straight to Hospice at Home Carlisle and North Lakeland.</p><div class="acts"><a class="dn-btn dn-bauble js-donate" href="#" target="_blank" rel="noopener"><span aria-hidden="true">🎄</span>Give a little Christmas cheer</a><a class="vid-link js-video" href="https://vimeo.com/1251224531" target="_blank" rel="noopener"><span class="pl" aria-hidden="true">▶</span>Watch our 48-second video about Hospice at Home</a></div></section>
 </main>
 <script>
 /* ======= EDIT THESE ======= */
@@ -268,5 +299,7 @@ const SONG = {"title": "God Rest Ye Merry, Gentlemen", "bpm": 150, "notes": "A4:
 })();
 
 </script>
+<script src="config.js"></script>
+<script>(function(){var u=(window.S12&&S12.donateUrl)||'https://www.justgiving.com/';document.querySelectorAll('.js-donate').forEach(function(a){a.href=u;});var v=window.S12&&S12.videoUrl;if(v)document.querySelectorAll('.js-video').forEach(function(a){a.href=v;});})();</script>
 </body>
 </html>

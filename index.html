@@ -118,9 +118,10 @@ footer{text-align:center;font-size:13px;color:var(--grey);padding:0 16px 28px}
 
 <section class="hero" id="hero">
   <h1>12 Days of Story</h1>
-  <p>A new puzzle behind each door, every working day from 1 to 16 December. Play as many as you like, test your festive knowledge and help raise money for <span id="charityName">our chosen charity</span>.</p>
+  <p>A new puzzle behind each door, every working day from 1 to 16 December. Play as many as you like, test your festive knowledge and help raise money for <span id="charityName">Hospice at Home Carlisle and North Lakeland</span>.</p>
   <div class="cta">
     <a class="btn" id="donateBtn" href="#" target="_blank" rel="noopener">Donate to take part</a>
+    <a class="btn light js-video" href="https://vimeo.com/1251224531" target="_blank" rel="noopener">▶ Watch the video</a>
   </div>
 </section>
 
@@ -168,7 +169,8 @@ footer{text-align:center;font-size:13px;color:var(--grey);padding:0 16px 28px}
         <li><b>Honesty system:</b> nobody checks. We trust you, it's Christmas.</li>
         <li><b>Not a gamer?</b> The Humbug Door lets you donate without playing.</li>
       </ul>
-      <p style="margin:10px 0 0">Every pound goes to our chosen charity. Thank you for taking part!</p>
+      <p style="margin:10px 0 0">Every pound goes to Hospice at Home Carlisle and North Lakeland. Thank you for taking part!</p>
+      <p style="margin:10px 0 0"><a class="js-video" href="https://vimeo.com/1251224531" target="_blank" rel="noopener">▶ Watch our 48-second video about Hospice at Home</a></p>
     </div>
   </section>
 
@@ -176,25 +178,27 @@ footer{text-align:center;font-size:13px;color:var(--grey);padding:0 16px 28px}
 </main>
 <footer>Organised by Group Services. Questions? Contact the organiser on Teams.</footer>
 
+<script src="config.js"></script>
 <script>
 /* ======= EDIT THESE ======= */
-const CHARITY_NAME    = 'our chosen charity';                 // e.g. 'Cash for Kids'
-const FUNDRAISING_URL = 'https://www.justgiving.com/'; // your fundraising page
+const CHARITY_NAME    = 'Hospice at Home Carlisle and North Lakeland';
+// The fundraising link is set once in config.js and shared by every page.
+const FUNDRAISING_URL = (window.S12 && S12.donateUrl) || 'https://www.justgiving.com/';
 // Each door: date it opens (YYYY-MM-DD), opening hour (UK time), title, format, link
 // Live leaderboard: scores save automatically from each game to Supabase. Nothing to update by hand.
 const SB_URL = 'https://ukqnysgstioxfdeogfph.supabase.co', SB_KEY = 'sb_publishable_otrJEFBlzqiFfYIsZ2SiaA_lx4yn5t3';
 const OPEN_HOUR = 8;
 const DOORS = [
   {date:'2026-12-01', title:'Inbox Invaders',            fmt:'8-bit arcade game', url:'day01.html'},
-  {date:'2026-12-02', title:'Know Your Charity', fmt:'Quick-fire quiz', url:'day02.html'},
+  {date:'2026-12-02', title:"Fred's Digger Dash", fmt:'8-bit arcade game', url:'day02.html'},
   {date:'2026-12-03', title:'Lock 1: The Site Cabin',    fmt:'Escape room',    url:'day03.html'},
   {date:'2026-12-04', title:'Emoji Film Riddles',        fmt:'Riddles',        url:'day04.html'},
   {date:'2026-12-07', title:'Christmas Cracker Jokes',   fmt:'Matching game',  url:'day05.html'},
-  {date:'2026-12-08', title:'Group Services Wordsearch', fmt:'Word puzzle', url:'day06.html'},
+  {date:'2026-12-08', title:'Snap Happy', fmt:'8-bit photo game', url:'day06.html'},
   {date:'2026-12-09', title:'Lock 2: The Secret Santa Mix-up', fmt:'Escape room', url:'day07.html'},
-  {date:'2026-12-10', title:"Fred's Story",  fmt:'Timeline game',   url:'day08.html'},
+  {date:'2026-12-10', title:'Payday Rush', fmt:'Payroll game', url:'day08.html'},
   {date:'2026-12-11', title:'Spot the Hazard: Office Party', fmt:'Picture puzzle', url:'day09.html'},
-  {date:'2026-12-14', title:'What Does £10 Pay For?',    fmt:'Charity quiz',   url:'day10.html'},
+  {date:'2026-12-14', title:'The Christmas Conveyor Belt', fmt:'Memory game', url:'day10.html'},
   {date:'2026-12-15', title:'Lock 3: The Finale',        fmt:'Escape room',    url:'day11.html'},
   {date:'2026-12-16', title:'The Grand Finale',          fmt:'Christmas quiz', url:'day12.html', final:true}
 ];
@@ -204,6 +208,7 @@ const preview = new URLSearchParams(location.search).has('preview');
 document.getElementById('previewNote').hidden = !preview;
 document.getElementById('charityName').textContent = CHARITY_NAME;
 document.getElementById('donateBtn').href = FUNDRAISING_URL;
+if (window.S12 && S12.videoUrl) document.querySelectorAll('.js-video').forEach(a => a.href = S12.videoUrl);
 document.getElementById('humbugDoor').href = FUNDRAISING_URL;
 document.getElementById('humbugBtn').href = FUNDRAISING_URL;
 

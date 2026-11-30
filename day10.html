@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What Does £10 Pay For? – 12 Days of Story</title>
+<title>The Christmas Conveyor Belt – 12 Days of Story</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -61,11 +61,37 @@ main{max-width:960px;margin:0 auto;padding:16px}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-.intro{border-left-color:var(--teal)}
+.intro{border-left-color:var(--red)}
 
-.qbig{font-size:clamp(40px,10vw,64px);text-align:center;margin:8px 0 16px;letter-spacing:.06em;line-height:1.2}
-.qtext{font-size:19px;font-family:var(--head);font-weight:600;margin:0 0 14px}
-.fact{background:#eef6fb;border-left:4px solid var(--blue);border-radius:6px;padding:10px 12px;margin-top:10px;font-size:15px}
+.stage{background:radial-gradient(ellipse at 50% 0%,#1a3a6b 0%,#0b1a33 70%);border-radius:12px;padding:20px 0 0;position:relative;overflow:hidden;color:#fff;text-align:center}
+.stage .lights{position:absolute;top:8px;left:0;right:0;display:flex;justify-content:space-around}
+.stage .lights i{width:10px;height:10px;border-radius:50%;background:#e8a00e;box-shadow:0 0 10px #e8a00e;animation:blink 1.2s infinite alternate}
+.stage .lights i:nth-child(odd){background:#d93a2e;box-shadow:0 0 10px #d93a2e;animation-delay:.6s}
+@keyframes blink{from{opacity:.35}to{opacity:1}}
+.stage h2{color:#fff;font-size:20px;margin:16px 0 4px}
+.belt-zone{position:relative;height:190px;margin-top:10px}
+.prize{position:absolute;bottom:62px;left:100%;width:170px;margin-left:-85px;text-align:center;will-change:transform}
+.prize .em{font-size:76px;line-height:1;display:block;filter:drop-shadow(0 6px 4px rgba(0,0,0,.4))}
+.prize .lb{display:inline-block;margin-top:6px;background:#fff;color:#1f2326;border-radius:14px;padding:3px 12px;font-family:'Montserrat',Arial,sans-serif;font-weight:700;font-size:15px}
+.belt{position:absolute;left:0;right:0;bottom:22px;height:40px;background:repeating-linear-gradient(90deg,#3a4148 0 22px,#2a3036 22px 44px);border-top:4px solid #9aa0a6;border-bottom:4px solid #60666d}
+.belt.run{animation:belt .5s linear infinite}
+@keyframes belt{from{background-position:44px 0}to{background-position:0 0}}
+.rollers{position:absolute;left:0;right:0;bottom:0;height:22px;display:flex;justify-content:space-around}
+.rollers i{width:18px;height:18px;border-radius:50%;background:#9aa0a6;border:3px solid #4a5259}
+.cnt{font-family:'Montserrat',Arial,sans-serif;font-weight:600;opacity:.85;min-height:22px}
+.stage .btn{margin:6px 0 16px}
+.grid24{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media (max-width:720px){.grid24{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:420px){.grid24{grid-template-columns:repeat(3,1fr)}}
+.tile{background:#fff;border:3px solid var(--filler);border-radius:12px;padding:10px 4px;text-align:center;font-size:13px;color:var(--ink);line-height:1.25}
+.tile .em{font-size:36px;display:block;margin-bottom:4px}
+.tile[aria-pressed="true"]{border-color:var(--blue);background:#e8f1fa;box-shadow:inset 0 0 0 2px var(--blue)}
+.tile.right{border-color:var(--green);background:#eaf4dc}
+.tile.wrong{border-color:var(--red);background:#fdecea}
+.tile.missed{border-style:dashed;border-color:var(--green)}
+.tile:disabled{cursor:default}
+.recall-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){.belt.run{animation:none}.stage .lights i{animation:none}}
 
 .savebox{max-width:440px;margin:14px auto 4px;text-align:left;background:#f4f8fb;border:2px solid #d6e6f3;border-radius:10px;padding:14px 16px}
 .savebox label{display:block;font-family:'Montserrat',Arial,sans-serif;font-weight:600;font-size:14px;margin-bottom:6px}
@@ -81,6 +107,33 @@ main{max-width:960px;margin:0 auto;padding:16px}
 .music{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);border-radius:20px;padding:4px 12px;font-family:Arial,Helvetica,sans-serif;font-size:13px;cursor:pointer;white-space:nowrap}
 .music[aria-pressed="true"]{background:#fff;color:#0061ad;border-color:#fff;font-weight:bold}
 .music:focus-visible{outline:3px solid #f49700;outline-offset:2px}
+
+.dn-pill{display:inline-flex;align-items:center;gap:6px;background:#e8a00e;color:#1f2326;border-radius:20px;padding:5px 12px;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:13px;text-decoration:none;white-space:nowrap}
+.dn-pill:hover{background:#ffb627}
+.dn-pill:focus-visible,.dn-btn:focus-visible{outline:3px solid #f49700;outline-offset:3px}
+.dn-card{background:#fff;border-radius:10px;padding:18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.dn-card p{margin:0;max-width:520px}
+.dn-card b{font-family:'Montserrat',Arial,sans-serif;color:#0061ad;font-size:17px;display:block;margin-bottom:2px}
+.dn-win{margin:16px 0 4px;text-align:center}
+.vid-pill{display:inline-flex;align-items:center;gap:6px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);border-radius:20px;padding:4px 12px;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:13px;text-decoration:none;white-space:nowrap}
+.vid-pill:hover{background:rgba(255,255,255,.15)}
+@media (max-width:560px){.vid-pill{display:none}}
+.vid-link{display:inline-flex;align-items:center;gap:8px;color:#0061ad;font-weight:bold;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.vid-link .pl{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#0061ad;color:#fff;font-size:11px;text-decoration:none}
+.vid-link:focus-visible,.vid-pill:focus-visible{outline:3px solid #f49700;outline-offset:3px}
+.dn-card .acts{display:flex;flex-direction:column;align-items:center;gap:12px}
+.dn-win p{margin:0 0 10px;font-size:15px;color:#60666d}
+.dn-btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:'Montserrat',Arial,sans-serif;font-weight:700;font-size:16px;transition:transform .15s}
+.dn-btn:hover{transform:translateY(-2px) rotate(-1deg)}
+/* style 1: Christmas stocking */
+.dn-stocking{background:#b3261e;color:#fff;padding:16px 22px 14px 18px;margin-top:10px;border-radius:4px 4px 26px 12px;position:relative;box-shadow:0 4px 0 #7d1a14}
+.dn-stocking::before{content:"";position:absolute;left:-4px;right:-4px;top:-14px;height:14px;border-radius:8px;background:radial-gradient(circle at 7px 7px,#fff 5px,transparent 6px) 0 0/14px 14px,#fff;border:2px solid #c9ced3;box-shadow:0 2px 0 #9aa0a6}
+/* style 2: gift tag */
+.dn-tag{background:#fff9db;color:#2f7d3a;border:2px dashed #2f7d3a;padding:12px 22px 12px 34px;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%);position:relative}
+.dn-tag::before{content:"";position:absolute;left:14px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#fff;border:2px solid #2f7d3a}
+/* style 3: bauble */
+.dn-bauble{background:radial-gradient(circle at 30% 25%,#7fe3e7 0,#01a4ab 35%,#00727a 100%);color:#fff;padding:14px 26px;border-radius:40px;position:relative;box-shadow:0 6px 14px rgba(1,164,171,.35)}
+.dn-bauble::before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:10px;margin-left:-9px;background:#e8a00e;border-radius:3px 3px 0 0}
 </style>
 </head>
 <body>
@@ -93,6 +146,8 @@ main{max-width:960px;margin:0 auto;padding:16px}
     </div>
   </div>
   <div class="stats" aria-live="off">
+    <a class="dn-pill js-donate" href="#" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span>Donate</a>
+    <a class="vid-pill js-video" href="https://vimeo.com/1251224531" target="_blank" rel="noopener"><span aria-hidden="true">▶</span>Video</a>
     <button class="music" id="musicBtn" type="button" aria-pressed="false">♪ Music off</button>
     <span>Time <b id="timer">0:00</b></span>
     <a class="home" href="index.html">All doors</a>
@@ -100,8 +155,8 @@ main{max-width:960px;margin:0 auto;padding:16px}
 </header>
 <main>
   <section class="intro">
-    <h1>What Does £10 Pay For?</h1>
-    <p>Every pound raised makes a difference. Guess what each donation could pay for at our chosen charity.</p>
+    <h1>The Christmas Conveyor Belt</h1>
+    <p>Twelve fabulous festive prizes are about to roll past on the conveyor belt. Watch closely, because afterwards you'll need to pick out every one you remember.</p>
   </section>
   <section class="win" id="win" aria-live="polite">
     <h2 id="winTitle"></h2>
@@ -109,83 +164,44 @@ main{max-width:960px;margin:0 auto;padding:16px}
     <div class="chip" id="winChip" hidden></div>
     <div id="winSave"></div>
     <p class="small">Come back tomorrow at 8am for the next door.</p>
+    <div class="dn-win"><p>Feeling generous after that?</p><a class="dn-btn dn-bauble js-donate" href="#" target="_blank" rel="noopener"><span aria-hidden="true">🎄</span>Give a little Christmas cheer</a><p style="margin-top:14px"><a class="vid-link js-video" href="https://vimeo.com/1251224531" target="_blank" rel="noopener"><span class="pl" aria-hidden="true">▶</span>Watch our 48-second video about Hospice at Home</a></p></div>
     <p class="strap">Do it right!</p>
   </section>
 
-  <div class="draft" id="draft" hidden>Draft: some questions still contain [EDIT] placeholders. Replace them before publishing.</div>
   <section class="card" id="game">
-    <div class="progress" id="prog" aria-hidden="true"></div>
-    <h2 id="qnum"></h2>
-    <div id="qwrap"></div>
-    <div class="opts" id="opts"></div>
-    <div class="feedback" id="fb" aria-live="polite"></div>
-    <div id="fact"></div>
-    <p><button class="btn" id="next" hidden>Next question</button></p>
+    <div class="stage" id="stage">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2 id="stageTitle">Tonight's prizes are coming up…</h2>
+      <div class="cnt" id="cnt">Watch closely. Each prize goes past once.</div>
+      <div class="belt-zone" aria-hidden="true"><div id="prizeLayer"></div><div class="belt" id="belt"></div><div class="rollers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <button class="btn amber" type="button" id="startBtn">Start the conveyor belt</button>
+      <p class="sr" id="live" aria-live="assertive"></p>
+    </div>
+  </section>
+  <section class="card" id="recall" hidden>
+    <div class="recall-bar">
+      <h2 style="margin:0">Which 12 prizes went past?</h2>
+      <span class="small" id="picked">0 picked</span>
+    </div>
+    <p class="small" style="margin:0 0 12px">Tap every prize you remember. Each right one scores a point, but each wrong pick loses one.</p>
+    <div class="grid24" id="grid"></div>
+    <p style="margin-top:14px"><button class="btn" type="button" id="doneBtn">That's my final answer</button></p>
+  </section>
+  <section class="card">
+    <h2>How to play</h2>
+    <p style="margin:0">Twelve festive prizes travel along the conveyor belt, one at a time. Watch and remember as many as you can. Then pick them out from a grid of 24.</p>
+    <p class="small" style="margin:10px 0 0">Leaderboard points: 1 per prize remembered, minus 1 per wrong pick (12 maximum). Only your first go counts.</p>
   </section>
 
+  <section class="dn-card" aria-label="Donate"><p><b>'Tis the season for giving</b>If today's door made you smile, why not say thanks with a donation to Hospice at Home Carlisle and North Lakeland?</p><div class="acts"><a class="dn-btn dn-tag js-donate" href="#" target="_blank" rel="noopener"><span aria-hidden="true">🏷️</span>Donate to Hospice at Home</a><a class="vid-link js-video" href="https://vimeo.com/1251224531" target="_blank" rel="noopener"><span class="pl" aria-hidden="true">▶</span>Watch our 48-second video about Hospice at Home</a></div></section>
 </main>
 <script>
 /* ======= EDIT THESE ======= */
-// Waiting for the result of the charity vote. Replace every [EDIT] question with real examples from that charity (most publish "what your money pays for" figures).
-// Each question: q (text), optional big (emoji line), options, answer (index of the right option, counting from 0), optional fact.
-const QUESTIONS = [
- {
-  "q": "[EDIT] What could £5 pay for?",
-  "options": [
-   "[EDIT] Right answer",
-   "[EDIT] Wrong answer",
-   "[EDIT] Wrong answer",
-   "[EDIT] Wrong answer"
-  ],
-  "answer": 0,
-  "fact": "[EDIT] One line explaining the impact."
- },
- {
-  "q": "[EDIT] What could £10 pay for?",
-  "options": [
-   "[EDIT] Right answer",
-   "[EDIT] Wrong answer",
-   "[EDIT] Wrong answer",
-   "[EDIT] Wrong answer"
-  ],
-  "answer": 0,
-  "fact": "[EDIT] One line explaining the impact."
- },
- {
-  "q": "[EDIT] What could £25 pay for?",
-  "options": [
-   "[EDIT] Right answer",
-   "[EDIT] Wrong answer",
-   "[EDIT] Wrong answer",
-   "[EDIT] Wrong answer"
-  ],
-  "answer": 0,
-  "fact": "[EDIT] One line explaining the impact."
- },
- {
-  "q": "[EDIT] What could £50 pay for?",
-  "options": [
-   "[EDIT] Right answer",
-   "[EDIT] Wrong answer",
-   "[EDIT] Wrong answer",
-   "[EDIT] Wrong answer"
-  ],
-  "answer": 0,
-  "fact": "[EDIT] One line explaining the impact."
- },
- {
-  "q": "[EDIT] How much has Group Services raised so far?",
-  "options": [
-   "[EDIT] Amount A",
-   "[EDIT] Amount B",
-   "[EDIT] Amount C",
-   "[EDIT] Amount D"
-  ],
-  "answer": 0,
-  "fact": "Update this on the morning of Day 10 with the running total."
- }
-];
-const LABEL = "Question", SHUFFLE = true, WIN_TITLE = "Thank you for playing!";
+// Prizes that go along the belt, and decoys that only appear in the memory grid.
+// Leaderboard points: 1 per prize remembered, minus 1 per wrong pick (0 to 12).
+const SHOWN = [["🧸", "Teddy bear"], ["🎄", "Christmas tree"], ["🧦", "Stocking"], ["🔔", "Sleigh bell"], ["🍫", "Selection box"], ["⛸️", "Ice skates"], ["🚂", "Toy train"], ["🧣", "Woolly scarf"], ["🍪", "Gingerbread biscuits"], ["🎲", "Board game"], ["☕", "Festive mug"], ["⭐", "Tree-top star"]];
+const DECOYS = [["⛄", "Snowman"], ["🦌", "Reindeer"], ["🎁", "Present"], ["🕯️", "Candle"], ["🍾", "Bubbly"], ["🥕", "Carrot"], ["🎸", "Guitar"], ["🧤", "Gloves"], ["🍬", "Sweets"], ["📺", "Telly"], ["🎅", "Santa"], ["🥧", "Mince pie"]];
+const SECONDS_PER_PRIZE = 1.8;
 /* ========================== */
 const DAY = 10;
 
@@ -250,28 +266,36 @@ const G = {
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 
-const N=QUESTIONS.length; let i=0, score=0, res=[];
-if(JSON.stringify(QUESTIONS).includes('[EDIT')) document.getElementById('draft').hidden=false;
-function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646;}}
-const opts=document.getElementById('opts'), fb=document.getElementById('fb');
-function prog(){document.getElementById('prog').innerHTML=QUESTIONS.map((_,k)=>`<span class="${k<res.length?(res[k]?'ok':'no'):(k===i?'on':'')}"></span>`).join('');}
-function load(){const q=QUESTIONS[i];
-  document.getElementById('qnum').textContent=`${LABEL} ${i+1} of ${N}`;
-  document.getElementById('qwrap').innerHTML=(q.big?`<div class="qbig" role="img" aria-label="${esc(q.bigLabel||q.big)}">${q.big}</div>`:'')+(q.q?`<p class="qtext">${esc(q.q)}</p>`:'');
-  const r=rng(500+i*31), order=q.options.map((o,k)=>({o,k})).sort(()=>SHUFFLE?r()-.5:0);
-  opts.innerHTML=order.map(x=>`<button class="opt" data-k="${x.k}">${esc(x.o)}</button>`).join('');
-  fb.textContent='';fb.className='feedback';document.getElementById('fact').innerHTML='';document.getElementById('next').hidden=true;prog();}
-opts.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;G.start();
-  const q=QUESTIONS[i],ok=+b.dataset.k===q.answer;if(ok)score++;res.push(ok);
-  opts.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.k===q.answer)o.classList.add('right');});
-  if(!ok)b.classList.add('wrong');
-  fb.className='feedback '+(ok?'good':'bad');fb.textContent=ok?'Correct!':`Not quite. The answer is ${q.options[q.answer]}.`;
-  if(q.fact)document.getElementById('fact').innerHTML=`<div class="fact">${esc(q.fact)}</div>`;
-  const nx=document.getElementById('next');nx.hidden=false;nx.textContent=i<N-1?`Next ${LABEL.toLowerCase()}`:'See my score';nx.focus();prog();});
-document.getElementById('next').onclick=()=>{i++;if(i<N){load();window.scrollTo({top:document.getElementById('game').offsetTop-8,behavior:'smooth'});}
-  else{document.getElementById('game').hidden=true;
-    G.finish({title:WIN_TITLE,html:`<p>You got <b>${score} of ${N}</b> right.</p><p>Your score:</p>`,chip:`${score} / ${N}`});if(typeof celebrate==='function')celebrate();}};
-load();
+function rng(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646;}}
+const layer=document.getElementById('prizeLayer'),belt=document.getElementById('belt'),live=document.getElementById('live');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function runBelt(){document.getElementById('startBtn').hidden=true;G.start();belt.classList.add('run');
+  document.getElementById('stageTitle').textContent='Here come the prizes!';
+  const ms=SECONDS_PER_PRIZE*1000;let k=0;
+  const next=()=>{if(k>=SHOWN.length){belt.classList.remove('run');document.getElementById('stageTitle').textContent="That's all the prizes!";
+      document.getElementById('cnt').textContent='Now, how many can you remember?';setTimeout(recall,1200);return;}
+    const [em,lb]=SHOWN[k];k++;document.getElementById('cnt').textContent=`Prize ${k} of ${SHOWN.length}`;live.textContent=lb;
+    const el=document.createElement('div');el.className='prize';el.innerHTML=`<span class="em">${em}</span><span class="lb">${esc(lb)}</span>`;layer.appendChild(el);
+    const zone=layer.parentNode.getBoundingClientRect().width,dist=zone+170;
+    if(reduce){el.style.left='50%';setTimeout(()=>el.remove(),ms-100);}
+    else el.animate([{transform:'translateX(0)'},{transform:`translateX(${-dist/2}px)`,offset:.42},{transform:`translateX(${-dist/2}px)`,offset:.58},{transform:`translateX(${-dist}px)`}],{duration:ms*1.6,easing:'linear'}).onfinish=()=>el.remove();
+    setTimeout(next,ms);};
+  next();}
+function recall(){const r=rng(2412),all=[...SHOWN.map(x=>[...x,true]),...DECOYS.map(x=>[...x,false])].sort(()=>r()-.5);
+  const g=document.getElementById('grid');
+  g.innerHTML=all.map((x,i)=>`<button class="tile" type="button" aria-pressed="false" data-ok="${x[2]?1:0}"><span class="em" aria-hidden="true">${x[0]}</span>${esc(x[1])}</button>`).join('');
+  g.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t||t.disabled)return;t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')==='true'?'false':'true');
+    const n=g.querySelectorAll('[aria-pressed="true"]').length;document.getElementById('picked').textContent=`${n} picked`;});
+  document.getElementById('game').hidden=true;document.getElementById('recall').hidden=false;document.getElementById('recall').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>g.querySelector('.tile').focus({preventScroll:true}),600);}
+document.getElementById('doneBtn').onclick=()=>{const tiles=[...document.querySelectorAll('.tile')];let right=0,wrong=0;
+  tiles.forEach(t=>{const on=t.getAttribute('aria-pressed')==='true',ok=t.dataset.ok==='1';t.disabled=true;
+    if(on&&ok){right++;t.classList.add('right');}else if(on&&!ok){wrong++;t.classList.add('wrong');}else if(ok)t.classList.add('missed');});
+  document.getElementById('doneBtn').hidden=true;const pts=Math.max(0,right-wrong);
+  document.getElementById('picked').textContent='Green = right, red = wrong, dashed = missed';
+  G.finish({title:right===SHOWN.length&&!wrong?'A perfect memory!':'Well remembered!',
+    html:`<p>You remembered <b>${right} of ${SHOWN.length}</b> prizes, with <b>${wrong}</b> wrong pick${wrong===1?'':'s'}.</p><p>Leaderboard points:</p>`,chip:`${pts} / 12`});};
+document.getElementById('startBtn').onclick=runBelt;
 
 </script>
 <script>
@@ -309,5 +333,7 @@ const SONG = {"title": "Silent Night", "bpm": 150, "notes": "G4:1.5 A4:.5 G4:1 E
 })();
 
 </script>
+<script src="config.js"></script>
+<script>(function(){var u=(window.S12&&S12.donateUrl)||'https://www.justgiving.com/';document.querySelectorAll('.js-donate').forEach(function(a){a.href=u;});var v=window.S12&&S12.videoUrl;if(v)document.querySelectorAll('.js-video').forEach(function(a){a.href=v;});})();</script>
 </body>
 </html>

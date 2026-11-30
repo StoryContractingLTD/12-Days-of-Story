@@ -113,7 +113,7 @@ footer{text-align:center;font-size:13px;color:var(--grey);padding:0 16px 28px}
     <div class="brand">12 Days of Story</div>
     <div class="sub">Group Services Christmas Challenge 2026</div>
   </div>
-  <div style="margin-left:auto"><button class="music" id="musicBtn" type="button" aria-pressed="false">♪ Music off</button></div>
+  <div style="margin-left:auto"><button class="music" id="musicBtn" type="button" aria-pressed="false">♪ Sound off</button></div>
 </header>
 
 <section class="hero" id="hero">
@@ -306,14 +306,14 @@ const TRACK = {"src": "music/making-christmas-brighter.mp3", "title": "Making Ch
   const btn=document.getElementById('musicBtn'); if(!btn) return;
   const KEY='s12-music'; let on=false, cleanup=()=>{};
   const audio=new Audio(TRACK.src); audio.loop=true; audio.preload='none'; audio.volume=0.5;
-  function set(v,save){on=v;btn.setAttribute('aria-pressed',String(v));btn.textContent=v?'♪ Music on':'♪ Music off';
+  function set(v,save){on=v;btn.setAttribute('aria-pressed',String(v));btn.textContent=v?'♪ Sound on':'♪ Sound off';
     btn.title=v?'Now playing: '+TRACK.title+'. Click to stop.':'Play '+TRACK.title;
     if(v){audio.play().catch(()=>{set(false,false);});}else audio.pause();
     if(save){try{localStorage.setItem(KEY,v?'1':'0');}catch(e){}}}
   btn.title='Play '+TRACK.title;
   btn.addEventListener('click',()=>{cleanup();set(!on,true);});
   let pref=false;try{pref=localStorage.getItem(KEY)==='1';}catch(e){}
-  if(pref){btn.textContent='♪ Tap to play';const go=e=>{if(e.target===btn)return;set(true,false);off();};
+  if(pref){btn.textContent='♪ Tap for sound';const go=e=>{if(e.target===btn)return;set(true,false);off();};
     const off=()=>{document.removeEventListener('pointerdown',go,true);document.removeEventListener('keydown',go,true);};
     cleanup=off;document.addEventListener('pointerdown',go,true);document.addEventListener('keydown',go,true);}
   document.addEventListener('visibilitychange',()=>{if(!on)return;if(document.hidden)audio.pause();else audio.play().catch(()=>{});});

@@ -143,7 +143,7 @@ main{max-width:960px;margin:0 auto;padding:16px}
   <div class="stats" aria-live="off">
     <a class="dn-pill js-donate" href="#" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span>Donate</a>
     <a class="vid-pill js-video" href="https://vimeo.com/1251224531" target="_blank" rel="noopener"><span aria-hidden="true">▶</span>Video</a>
-    <button class="music" id="musicBtn" type="button" aria-pressed="false">♪ Music off</button>
+    <button class="music" id="musicBtn" type="button" aria-pressed="false">♪ Sound off</button>
     <span>Time <b id="timer">0:00</b></span>
     <a class="home" href="index.html">All doors</a>
   </div>
@@ -308,7 +308,7 @@ const G = {
     const c=document.getElementById('winChip'); c.textContent=o.chip||''; c.hidden=!o.chip;
     let sc=o.score,mx=o.max;const m=String(o.chip||'').match(/^(\d+) \/ (\d+)$/);if(sc==null&&m){sc=+m[1];mx=+m[2];}
     if(sc!=null&&!document.getElementById('saveBox'))SB.mount(document.getElementById('winSave'),DAY,sc);
-    w.classList.add('show'); w.scrollIntoView({behavior:'smooth',block:'start'}); }
+    w.classList.add('show'); if(window.SFX)setTimeout(()=>SFX.play('fanfare'),150); w.scrollIntoView({behavior:'smooth',block:'start'}); }
 };
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -384,14 +384,14 @@ const SONG = {"title": "O Come, All Ye Faithful", "bpm": 130, "notes": "G4:1 G4:
   function start(){ if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();master=ctx.createGain();master.gain.value=.12;master.connect(ctx.destination);}
     ctx.resume();idx=0;nextT=ctx.currentTime+.1;clearInterval(timer);timer=setInterval(schedule,100);}
   function stop(){clearInterval(timer);if(ctx)ctx.suspend();}
-  function set(v,save){on=v;btn.setAttribute('aria-pressed',String(v));btn.textContent=v?'♪ Music on':'♪ Music off';
+  function set(v,save){on=v;btn.setAttribute('aria-pressed',String(v));btn.textContent=v?'♪ Sound on':'♪ Sound off';
     btn.title=v?'Now playing: '+SONG.title+'. Click to stop.':'Play '+SONG.title;
     if(v)start();else stop(); if(save){try{localStorage.setItem(KEY,v?'1':'0');}catch(e){}}}
   btn.title='Play '+SONG.title;
   btn.addEventListener('click',()=>{cleanup();set(!on,true);});
   // If music was left on, carry on at the player's first tap or key press (browsers block sound before that).
   let pref=false;try{pref=localStorage.getItem(KEY)==='1';}catch(e){}
-  if(pref){btn.textContent='♪ Tap to play';const go=e=>{if(e.target===btn)return;set(true,false);off();};
+  if(pref){btn.textContent='♪ Tap for sound';const go=e=>{if(e.target===btn)return;set(true,false);off();};
     const off=()=>{document.removeEventListener('pointerdown',go,true);document.removeEventListener('keydown',go,true);};
     cleanup=off;document.addEventListener('pointerdown',go,true);document.addEventListener('keydown',go,true);}
   document.addEventListener('visibilitychange',()=>{if(!ctx||!on)return;if(document.hidden)ctx.suspend();else{ctx.resume();nextT=ctx.currentTime+.1;}});
@@ -400,5 +400,54 @@ const SONG = {"title": "O Come, All Ye Faithful", "bpm": 130, "notes": "G4:1 G4:
 </script>
 <script src="config.js"></script>
 <script>(function(){var u=(window.S12&&S12.donateUrl)||'https://www.justgiving.com/';document.querySelectorAll('.js-donate').forEach(function(a){a.href=u;});var v=window.S12&&S12.videoUrl;if(v)document.querySelectorAll('.js-video').forEach(function(a){a.href=v;});})();</script>
+<script>
+
+// ===== Sound effects (only when the Sound button is on) =====
+window.SFX=(function(){
+  let ac=null,master=null,hum=null;
+  const on=()=>{const b=document.getElementById('musicBtn');return !!b&&b.getAttribute('aria-pressed')==='true';};
+  function ctx(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A();master=ac.createGain();master.gain.value=.14;master.connect(ac.destination);}if(ac.state==='suspended')ac.resume();return ac;}
+  function tone(f,t,d,type='square',vol=.5,slide=0){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+    if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.005);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g).connect(master);o.start(t);o.stop(t+d+.02);}
+  function noise(t,d,vol=.4,freq=2000){const n=ac.createBuffer(1,Math.ceil(ac.sampleRate*d),ac.sampleRate),a=n.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;
+    const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=n;f.type='bandpass';f.frequency.value=freq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    s.connect(f).connect(g).connect(master);s.start(t);}
+  const SOUNDS={
+    right:t=>{tone(660,t,.09,'square',.35);tone(990,t+.08,.16,'square',.35);},
+    wrong:t=>{tone(240,t,.28,'sawtooth',.3,130);},
+    click:t=>{tone(1500,t,.025,'square',.2);},
+    whoosh:t=>{noise(t,.22,.35,900);},
+    ding:t=>{tone(1320,t,.6,'sine',.45);tone(2640,t,.35,'sine',.12);},
+    buzz:t=>{tone(110,t,.32,'square',.3);tone(117,t,.32,'square',.25);},
+    unlock:t=>{noise(t,.05,.5,3000);tone(180,t+.04,.12,'square',.4);[523,659,784,1047].forEach((f,i)=>tone(f,t+.18+i*.08,.14,'square',.3));},
+    kaching:t=>{noise(t,.06,.4,4000);tone(1568,t+.03,.25,'sine',.35);tone(2093,t+.1,.35,'sine',.35);},
+    tick:t=>{tone(2200,t,.025,'sine',.25);},
+    alarm:t=>{[880,660,880,660].forEach((f,i)=>tone(f,t+i*.11,.1,'square',.28));},
+    fanfare:t=>{[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.1,.16,'square',.3));tone(1047,t+.42,.5,'triangle',.4);tone(784,t+.42,.5,'triangle',.25);},
+    pop:t=>{noise(t,.15,.6,1200);tone(300,t,.25,'triangle',.4,1400);[1319,1568,2093].forEach((f,i)=>tone(f,t+.2+i*.06,.2,'sine',.2));}
+  };
+  return {
+    play(name){if(!on()||!SOUNDS[name])return;const c=ctx();if(!c)return;SOUNDS[name](c.currentTime+.01);},
+    humStart(){if(!on()||hum)return;const c=ctx();if(!c)return;const o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();
+      o.type='sawtooth';o.frequency.value=62;f.type='lowpass';f.frequency.value=180;g.gain.value=.12;o.connect(f).connect(g).connect(master);o.start();hum={o,g};},
+    humStop(){if(!hum)return;try{hum.g.gain.setTargetAtTime(0,ac.currentTime,.08);hum.o.stop(ac.currentTime+.4);}catch(e){}hum=null;}
+  };
+})();
+
+(function(){
+  document.querySelectorAll('.hot').forEach(h=>h.addEventListener('click',()=>SFX.play('whoosh')));
+  document.querySelectorAll('#digits input').forEach(i=>i.addEventListener('input',()=>SFX.play('click')));
+  const hb=document.getElementById('hintBtn');if(hb)hb.addEventListener('click',()=>SFX.play('ding'));
+  const win=document.getElementById('win');
+  const tb=document.getElementById('tryBtn');if(tb)tb.addEventListener('click',()=>setTimeout(()=>{
+    if(win.classList.contains('show')){SFX.play('unlock');if(typeof G==='undefined')setTimeout(()=>SFX.play('fanfare'),700);}
+    else{const m=document.getElementById('msg');if(m&&/Not quite/.test(m.textContent))SFX.play('buzz');}},30));
+  // Lock 3 terminal
+  document.addEventListener('click',e=>{if(e.target&&e.target.id==='tGo')setTimeout(()=>{const m=document.getElementById('tMsg');if(!m)return;SFX.play(/ACCEPTED|UNLOCKED/.test(m.textContent)&&!/REJECTED/.test(m.textContent)?'ding':'buzz');},30);});
+  const di=document.getElementById('digits');if(di)di.addEventListener('keydown',e=>{if(e.key==='Enter')setTimeout(()=>{if(win.classList.contains('show'))SFX.play('unlock');else SFX.play('buzz');},30);});
+})();
+
+</script>
 </body>
 </html>
